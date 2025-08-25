@@ -10,9 +10,7 @@ public interface Repository {
 
     Employee findById(int id) throws SQLException;
 
-    void save(Employee employee);
+    void save(Employee employee) throws SQLException;
 
-    void update(Employee employee);
-
-    void delete(int id);
+    void delete(int id) throws SQLException;
 }

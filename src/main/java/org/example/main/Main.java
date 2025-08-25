@@ -1,22 +1,42 @@
 package org.example.main;
 
-import org.example.util.DatabaseConnection;
+import org.example.model.Employee;
+import org.example.repository.EmployeeRepository;
+import org.example.repository.Repository;
 
 import java.sql.*;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        String sql = "SELECT * FROM employees";
+        Repository repo = new EmployeeRepository();
 
-        try (Connection myConn = DatabaseConnection.getConnection();
-             Statement myStamt = myConn.createStatement();
-             ResultSet myRes = myStamt.executeQuery(sql)) {
-            while (myRes.next()) {
-                System.out.println(myRes.getString("first_name") + " " + myRes.getString("pa_surname"));
-            }
+        try {
+            System.out.println("=== Employees: ");
+            List<Employee> employees = repo.findAll();
+            employees.forEach(System.out::println);
+
+            System.out.println("=== Update employee 3");
+            Employee employee = new Employee(
+                    3,
+                    "Jaime",
+                    "Rodriguez",
+                    "Pastor",
+                    "user@email.com",
+                    100000.00f
+            );
+            repo.save(employee);
+
+            System.out.println("=== Find employee 3:\n"  + repo.findById(3));
+
+            System.out.println("=== Delete employee 3");
+            repo.delete(3);
+
+            System.out.println("=== Employees: ");
+            employees = repo.findAll();
+            employees.forEach(System.out::println);
         } catch (Exception e) {
-            // e.printStackTrace();
-            System.out.println("Algo salio mal: " + e.getMessage());
+            System.out.println("Something went wrong: " + e.getMessage());
         }
     }
 }
